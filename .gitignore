@@ -1,0 +1,10 @@
+# Arquivos gerados pelo .NET
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# Arquivos temporários
+*.user
+*.suo
