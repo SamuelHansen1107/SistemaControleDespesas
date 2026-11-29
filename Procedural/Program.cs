@@ -26,7 +26,7 @@
                     CadastrarDespesa();
                     break;
                 case 2:
-                    Console.WriteLine("Listar despesas");
+                    ListarDespesas();
                     break;
                 case 3:
                     Console.WriteLine("Consultar total de despesas");
@@ -102,6 +102,25 @@
             categorias.Add(categoria);
 
             Console.WriteLine("Despesa cadastrada com sucesso!");
+        }
+
+        static void ListarDespesas()
+        {
+            if (descricoes.Count == 0)
+            {
+                Console.WriteLine("Nenhuma despesa cadastrada!");
+                return;
+            }
+
+            Console.WriteLine("|===== Despesas CADASTRADAS =====|");
+
+            for (int i = 0; i < descricoes.Count; i++)
+            {
+                Console.WriteLine($"\nDescrição: {descricoes[i]}");
+                Console.WriteLine($"\nValor: {valores[i]}");
+                Console.WriteLine($"\nCategoria: {categorias[i]}");
+                Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+            }
         }
     }
 }
