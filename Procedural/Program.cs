@@ -1,8 +1,8 @@
 ﻿class Program
 {
-    List<string> descricoes = new List<string>();
-    List<string> categorias = new List<string>();
-    List<decimal> valores = new List<decimal>();
+    static List<string> descricoes = new List<string>();
+    static List<string> categorias = new List<string>();
+    static List<decimal> valores = new List<decimal>();
     static void Main()
     {
 
@@ -23,7 +23,7 @@
             switch (opcao)
             {
                 case 1:
-                    Console.WriteLine("Cadastrar despesa");
+                    CadastrarDespesa();
                     break;
                 case 2:
                     Console.WriteLine("Listar despesas");
@@ -41,6 +41,67 @@
                     Console.WriteLine("Opção inválida! Voltando para menu...");
                     break;
             }
+        }
+
+        static void CadastrarDespesa()
+        {
+            Console.Write("\nInforme a descrição da despesa: ");
+            string descricao = Console.ReadLine();
+
+            Console.Write("\nInforme o valor da despesa: R$ ");
+            decimal valor = decimal.Parse(Console.ReadLine());
+
+            int opcaoCategoria = 0;
+            string categoria = "";
+
+            while (opcaoCategoria < 1 || opcaoCategoria > 7)
+
+            {
+                Console.WriteLine("|===== Escolha a Categoria =====|");
+                Console.WriteLine("[1] Alimentação");
+                Console.WriteLine("[2] Transporte");
+                Console.WriteLine("[3] Lazer");
+                Console.WriteLine("[4] Saúde");
+                Console.WriteLine("[5] Moradia");
+                Console.WriteLine("[6] Educação");
+                Console.WriteLine("[7] Outros");
+
+                Console.Write("Digite a opção da categoria: ");
+                opcaoCategoria = int.Parse(Console.ReadLine());
+
+                switch (opcaoCategoria)
+                {
+                    case 1:
+                        categoria = "Alimentação";
+                        break;
+                    case 2:
+                        categoria = "Transporte";
+                        break;
+                    case 3:
+                        categoria = "Lazer";
+                        break;
+                    case 4:
+                        categoria = "Saúde";
+                        break;
+                    case 5:
+                        categoria = "Moradia";
+                        break;
+                    case 6:
+                        categoria = "Educação";
+                        break;
+                    case 7:
+                        categoria = "Outros";
+                        break;
+                    default:
+                        Console.WriteLine("Opção inválida!");
+                        break;
+                }
+            }
+            descricoes.Add(descricao);
+            valores.Add(valor);
+            categorias.Add(categoria);
+
+            Console.WriteLine("Despesa cadastrada com sucesso!");
         }
     }
 }
