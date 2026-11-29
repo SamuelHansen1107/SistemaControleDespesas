@@ -42,4 +42,4 @@ SistemaControleDespesas/
 ```
 ## Objetivo
 
-Comparar como diferentes paradigmas de progrmação podem resolver o mesmo problema, utilizando a linguagem C#.
+Comparar como diferentes paradigmas de programação podem resolver o mesmo problema, utilizando a linguagem C#.
