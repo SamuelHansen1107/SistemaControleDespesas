@@ -137,8 +137,10 @@
         {
             int opcaoCategoria = 0;
             string categoria = "";
+            bool encontrou = false;
 
             while (opcaoCategoria < 1 || opcaoCategoria > 7)
+
             {
                 Console.WriteLine("|===== Escolha a Categoria =====|");
                 Console.WriteLine("[1] Alimentação");
@@ -179,6 +181,23 @@
                         Console.WriteLine("Opção inválida!");
                         break;
                 }
+            }
+
+            for (int i = 0; i < categorias.Count; i++)
+            {
+                if (categorias[i] == categoria)
+                {
+                    Console.WriteLine($"\nDescrição: {descricoes[i]}");
+                    Console.WriteLine($"\nValor: {valores[i]}");
+                    Console.WriteLine($"\nCategoria: {categorias[i]}");
+
+                    encontrou = true;
+                    Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+                }
+            }
+            if (encontrou == false)
+            {
+                Console.WriteLine("Nenhuma categoria encontrada!");
             }
         }
     }
