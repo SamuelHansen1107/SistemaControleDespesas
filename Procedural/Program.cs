@@ -29,10 +29,10 @@
                     ListarDespesas();
                     break;
                 case 3:
-                    Console.WriteLine("Consultar total de despesas");
+                    ConsultarTotalDespesas();
                     break;
                 case 4:
-                    Console.WriteLine("Filtrar despesas por categoria");
+                    FiltrarPorCategoria();
                     break;
                 case 5:
                     Console.WriteLine("Sair/Encerrar");
@@ -120,6 +120,65 @@
                 Console.WriteLine($"\nValor: {valores[i]}");
                 Console.WriteLine($"\nCategoria: {categorias[i]}");
                 Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+            }
+        }
+
+        static void ConsultarTotalDespesas()
+        {
+            decimal valorTotal = 0;
+            for (int i = 0; i < valores.Count; i++)
+            {
+                valorTotal += valores[i];
+            }
+            Console.WriteLine($"Valor total das despesas: R${valorTotal}");
+        }
+
+        static void FiltrarPorCategoria()
+        {
+            int opcaoCategoria = 0;
+            string categoria = "";
+
+            while (opcaoCategoria < 1 || opcaoCategoria > 7)
+            {
+                Console.WriteLine("|===== Escolha a Categoria =====|");
+                Console.WriteLine("[1] Alimentação");
+                Console.WriteLine("[2] Transporte");
+                Console.WriteLine("[3] Lazer");
+                Console.WriteLine("[4] Saúde");
+                Console.WriteLine("[5] Moradia");
+                Console.WriteLine("[6] Educação");
+                Console.WriteLine("[7] Outros");
+
+                Console.Write("Digite a opção da categoria: ");
+                opcaoCategoria = int.Parse(Console.ReadLine());
+
+                switch (opcaoCategoria)
+                {
+                    case 1:
+                        categoria = "Alimentação";
+                        break;
+                    case 2:
+                        categoria = "Transporte";
+                        break;
+                    case 3:
+                        categoria = "Lazer";
+                        break;
+                    case 4:
+                        categoria = "Saúde";
+                        break;
+                    case 5:
+                        categoria = "Moradia";
+                        break;
+                    case 6:
+                        categoria = "Educação";
+                        break;
+                    case 7:
+                        categoria = "Outros";
+                        break;
+                    default:
+                        Console.WriteLine("Opção inválida!");
+                        break;
+                }
             }
         }
     }
