@@ -42,163 +42,172 @@
                     break;
             }
         }
-
-        static void CadastrarDespesa()
+    }
+    static void CadastrarDespesa()
+    {
+        Console.Write("\nInforme a descrição da despesa: ");
+        string descricao = Console.ReadLine();
+        while (string.IsNullOrWhiteSpace(descricao))
         {
-            Console.Write("\nInforme a descrição da despesa: ");
-            string descricao = Console.ReadLine();
-
-            Console.Write("\nInforme o valor da despesa: R$ ");
-            decimal valor = decimal.Parse(Console.ReadLine());
-
-            int opcaoCategoria = 0;
-            string categoria = "";
-
-            while (opcaoCategoria < 1 || opcaoCategoria > 7)
-
-            {
-                Console.WriteLine("|===== Escolha a Categoria =====|");
-                Console.WriteLine("[1] Alimentação");
-                Console.WriteLine("[2] Transporte");
-                Console.WriteLine("[3] Lazer");
-                Console.WriteLine("[4] Saúde");
-                Console.WriteLine("[5] Moradia");
-                Console.WriteLine("[6] Educação");
-                Console.WriteLine("[7] Outros");
-
-                Console.Write("Digite a opção da categoria: ");
-                opcaoCategoria = int.Parse(Console.ReadLine());
-
-                switch (opcaoCategoria)
-                {
-                    case 1:
-                        categoria = "Alimentação";
-                        break;
-                    case 2:
-                        categoria = "Transporte";
-                        break;
-                    case 3:
-                        categoria = "Lazer";
-                        break;
-                    case 4:
-                        categoria = "Saúde";
-                        break;
-                    case 5:
-                        categoria = "Moradia";
-                        break;
-                    case 6:
-                        categoria = "Educação";
-                        break;
-                    case 7:
-                        categoria = "Outros";
-                        break;
-                    default:
-                        Console.WriteLine("Opção inválida!");
-                        break;
-                }
-            }
-            descricoes.Add(descricao);
-            valores.Add(valor);
-            categorias.Add(categoria);
-
-            Console.WriteLine("Despesa cadastrada com sucesso!");
+            Console.Write("Descrição não pode estar vazia! Digite novamente: ");
+            descricao = Console.ReadLine();
         }
 
-        static void ListarDespesas()
+        Console.Write("\nInforme o valor da despesa: R$ ");
+        decimal valor = decimal.Parse(Console.ReadLine());
+        while (valor <= 0)
         {
-            if (descricoes.Count == 0)
+            Console.Write("Valor não pode ser igual ou menor que zero! Digite novamente: ");
+            valor = decimal.Parse(Console.ReadLine());
+        }
+
+        int opcaoCategoria = 0;
+        string categoria = "";
+
+        while (opcaoCategoria < 1 || opcaoCategoria > 7)
+
+        {
+            Console.WriteLine("|===== Escolha a Categoria =====|");
+            Console.WriteLine("[1] Alimentação");
+            Console.WriteLine("[2] Transporte");
+            Console.WriteLine("[3] Lazer");
+            Console.WriteLine("[4] Saúde");
+            Console.WriteLine("[5] Moradia");
+            Console.WriteLine("[6] Educação");
+            Console.WriteLine("[7] Outros");
+
+            Console.Write("Digite a opção da categoria: ");
+            opcaoCategoria = int.Parse(Console.ReadLine());
+
+            switch (opcaoCategoria)
             {
-                Console.WriteLine("Nenhuma despesa cadastrada!");
-                return;
+                case 1:
+                    categoria = "Alimentação";
+                    break;
+                case 2:
+                    categoria = "Transporte";
+                    break;
+                case 3:
+                    categoria = "Lazer";
+                    break;
+                case 4:
+                    categoria = "Saúde";
+                    break;
+                case 5:
+                    categoria = "Moradia";
+                    break;
+                case 6:
+                    categoria = "Educação";
+                    break;
+                case 7:
+                    categoria = "Outros";
+                    break;
+                default:
+                    Console.WriteLine("Opção inválida!");
+                    break;
             }
+        }
+        descricoes.Add(descricao);
+        valores.Add(valor);
+        categorias.Add(categoria);
 
-            Console.WriteLine("|===== Despesas CADASTRADAS =====|");
+        Console.WriteLine("Despesa cadastrada com sucesso!");
+    }
 
-            for (int i = 0; i < descricoes.Count; i++)
+    static void ListarDespesas()
+    {
+        if (descricoes.Count == 0)
+        {
+            Console.WriteLine("Nenhuma despesa cadastrada!");
+            return;
+        }
+
+        Console.WriteLine("|===== Despesas CADASTRADAS =====|");
+
+        for (int i = 0; i < descricoes.Count; i++)
+        {
+            Console.WriteLine($"\nDescrição: {descricoes[i]}");
+            Console.WriteLine($"\nValor: {valores[i]}");
+            Console.WriteLine($"\nCategoria: {categorias[i]}");
+            Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+        }
+    }
+
+    static void ConsultarTotalDespesas()
+    {
+        decimal valorTotal = 0;
+        for (int i = 0; i < valores.Count; i++)
+        {
+            valorTotal += valores[i];
+        }
+        Console.WriteLine($"Valor total das despesas: R${valorTotal}");
+    }
+
+    static void FiltrarPorCategoria()
+    {
+        int opcaoCategoria = 0;
+        string categoria = "";
+        bool encontrou = false;
+
+        while (opcaoCategoria < 1 || opcaoCategoria > 7)
+
+        {
+            Console.WriteLine("|===== Escolha a Categoria =====|");
+            Console.WriteLine("[1] Alimentação");
+            Console.WriteLine("[2] Transporte");
+            Console.WriteLine("[3] Lazer");
+            Console.WriteLine("[4] Saúde");
+            Console.WriteLine("[5] Moradia");
+            Console.WriteLine("[6] Educação");
+            Console.WriteLine("[7] Outros");
+
+            Console.Write("Digite a opção da categoria: ");
+            opcaoCategoria = int.Parse(Console.ReadLine());
+
+            switch (opcaoCategoria)
+            {
+                case 1:
+                    categoria = "Alimentação";
+                    break;
+                case 2:
+                    categoria = "Transporte";
+                    break;
+                case 3:
+                    categoria = "Lazer";
+                    break;
+                case 4:
+                    categoria = "Saúde";
+                    break;
+                case 5:
+                    categoria = "Moradia";
+                    break;
+                case 6:
+                    categoria = "Educação";
+                    break;
+                case 7:
+                    categoria = "Outros";
+                    break;
+                default:
+                    Console.WriteLine("Opção inválida!");
+                    break;
+            }
+        }
+
+        for (int i = 0; i < categorias.Count; i++)
+        {
+            if (categorias[i] == categoria)
             {
                 Console.WriteLine($"\nDescrição: {descricoes[i]}");
                 Console.WriteLine($"\nValor: {valores[i]}");
                 Console.WriteLine($"\nCategoria: {categorias[i]}");
+
+                encontrou = true;
                 Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
             }
         }
-
-        static void ConsultarTotalDespesas()
+        if (encontrou == false)
         {
-            decimal valorTotal = 0;
-            for (int i = 0; i < valores.Count; i++)
-            {
-                valorTotal += valores[i];
-            }
-            Console.WriteLine($"Valor total das despesas: R${valorTotal}");
-        }
-
-        static void FiltrarPorCategoria()
-        {
-            int opcaoCategoria = 0;
-            string categoria = "";
-            bool encontrou = false;
-
-            while (opcaoCategoria < 1 || opcaoCategoria > 7)
-
-            {
-                Console.WriteLine("|===== Escolha a Categoria =====|");
-                Console.WriteLine("[1] Alimentação");
-                Console.WriteLine("[2] Transporte");
-                Console.WriteLine("[3] Lazer");
-                Console.WriteLine("[4] Saúde");
-                Console.WriteLine("[5] Moradia");
-                Console.WriteLine("[6] Educação");
-                Console.WriteLine("[7] Outros");
-
-                Console.Write("Digite a opção da categoria: ");
-                opcaoCategoria = int.Parse(Console.ReadLine());
-
-                switch (opcaoCategoria)
-                {
-                    case 1:
-                        categoria = "Alimentação";
-                        break;
-                    case 2:
-                        categoria = "Transporte";
-                        break;
-                    case 3:
-                        categoria = "Lazer";
-                        break;
-                    case 4:
-                        categoria = "Saúde";
-                        break;
-                    case 5:
-                        categoria = "Moradia";
-                        break;
-                    case 6:
-                        categoria = "Educação";
-                        break;
-                    case 7:
-                        categoria = "Outros";
-                        break;
-                    default:
-                        Console.WriteLine("Opção inválida!");
-                        break;
-                }
-            }
-
-            for (int i = 0; i < categorias.Count; i++)
-            {
-                if (categorias[i] == categoria)
-                {
-                    Console.WriteLine($"\nDescrição: {descricoes[i]}");
-                    Console.WriteLine($"\nValor: {valores[i]}");
-                    Console.WriteLine($"\nCategoria: {categorias[i]}");
-
-                    encontrou = true;
-                    Console.WriteLine("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
-                }
-            }
-            if (encontrou == false)
-            {
-                Console.WriteLine("Nenhuma categoria encontrada!");
-            }
+            Console.WriteLine("Nenhuma categoria encontrada!");
         }
     }
 }
